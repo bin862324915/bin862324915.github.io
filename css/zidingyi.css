@@ -416,25 +416,25 @@ animation: slow-rotate 5s linear infinite;
     z-index: 1;
 }
 .tk-comment:nth-child(7n+1) .tk-avatar.tk-has-avatar::before {
-    background: url(https://img.950220.xyz/i/zaFtYgSB.png) center/cover;
+    background: url(https://img.950220.xyz/file/zaFtYgSB.png) center/cover;
 }
 .tk-comment:nth-child(7n+2) .tk-avatar.tk-has-avatar::before {
-    background: url(https://img.950220.xyz/i/ZYrT5aAy.png) center/cover;
+    background: url(https://img.950220.xyz/file/ZYrT5aAy.png) center/cover;
 }
 .tk-comment:nth-child(7n+3) .tk-avatar.tk-has-avatar::before {
-    background: url(https://img.950220.xyz/i/yzBny4Nm.png) center/cover;
+    background: url(https://img.950220.xyz/file/yzBny4Nm.png) center/cover;
 }
 .tk-comment:nth-child(7n+4) .tk-avatar.tk-has-avatar::before {
-    background: url(https://img.950220.xyz/i/KAPezCT8.gif) center/cover;
+    background: url(https://img.950220.xyz/file/KAPezCT8.gif) center/cover;
 }
 .tk-comment:nth-child(7n+5) .tk-avatar.tk-has-avatar::before {
-    background: url(https://img.950220.xyz/i/osWnm2z6.png) center/cover;
+    background: url(https://img.950220.xyz/file/osWnm2z6.png) center/cover;
 }
 .tk-comment:nth-child(7n+6) .tk-avatar.tk-has-avatar::before {
-    background: url(https://img.950220.xyz/i/YBpbUuDe.png) center/cover;
+    background: url(https://img.950220.xyz/file/YBpbUuDe.png) center/cover;
 }
 .tk-comment:nth-child(7n) .tk-avatar.tk-has-avatar::before {
-    background: url(https://img.950220.xyz/i/mct2VWYG.png) center/cover;
+    background: url(https://img.950220.xyz/file/mct2VWYG.png) center/cover;
 }
 
 #twikoo .tk-avatar-img {
