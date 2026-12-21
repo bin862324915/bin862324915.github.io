@@ -1,273 +1,159 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<link rel="stylesheet" type="text/css" href="./style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1b0b2e">
+<link rel="stylesheet" href="./style.css">
 <link rel="icon" href="./favicon.png">
-<link rel="stylesheet" href="https://lib.baomitu.com/lxgw-wenkai-screen-webfont/1.7.0/style.min.css" />
 <meta name="description" content="在线表白，通过网站的表白墙应用免费在线表白，把你想对她/他说的话勇敢说出来吧">
 <meta name="keywords" content="免费，在线表白，表白墙，表白网站">
 <meta property="og:image" content="https://img.950220.xyz/i/SRaeqG36.png">
 <meta name="author" content="Wenbin">
-<audio id="background-music" autoplay loop>
+<title>在线表白墙 - Wenbin's blog</title>
+<audio id="background-music" loop preload="none">
   <source src="https://music.zzzwb.com/list/%E5%91%8A%E7%99%BD%E6%B0%94%E7%90%83%E9%92%A2%E7%90%B4%E7%89%88.mp3" type="audio/mpeg">
 </audio>
-<script src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js"></script>
-  <title>在线表白墙 - Wenbin's blog</title>
 <script>
 var _hmt = _hmt || [];
 (function() {
   var hm = document.createElement("script");
   hm.src = "https://hm.baidu.com/hm.js?fc042ea472909a0f1ed5b8837d744fa6";
-  var s = document.getElementsByTagName("script")[0]; 
+  var s = document.getElementsByTagName("script")[0];
   s.parentNode.insertBefore(hm, s);
 })();
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9108901944812066"
-     crossorigin="anonymous"></script>
 </head>
-<body>
- <div class="mask" id="loading">
-<div class="jiazai">
-<div class="loader"></div>
-<p>Loading...</p>
-    </div>
+<body data-theme="night">
+<div id="loading" aria-hidden="true">
+  <div class="loader-heart">♥</div>
+  <p>正在把心意挂上星空…</p>
+</div>
+
+<div class="sky" aria-hidden="true">
+  <div class="aurora aurora-a"></div>
+  <div class="aurora aurora-b"></div>
+  <div class="moon"><span class="moon-crater crater-a"></span><span class="moon-crater crater-b"></span></div>
+  <div class="shooting-star"></div>
+  <div class="stars-layer" id="stars-layer"></div>
+  <div class="petals-layer" id="petals-layer"></div>
+  <svg class="hills" viewBox="0 0 1440 180" preserveAspectRatio="none">
+    <path class="hill-back" d="M0,120 C240,60 420,140 720,95 C1020,50 1200,130 1440,80 L1440,180 L0,180 Z"/>
+    <path class="hill-front" d="M0,155 C260,105 520,165 820,130 C1100,98 1280,150 1440,125 L1440,180 L0,180 Z"/>
+  </svg>
+  <div class="vignette"></div>
+</div>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="brand-heart">♥</span>
+    <span class="brand-text">表白墙<small>LOVE WALL</small></span>
+  </a>
+  <div class="nav-wrap" id="nav-wrap">
+    <nav class="dingbu" id="site-nav" aria-label="站内导航">
+      <a class="nav-btn" href="/" target="_blank" rel="noopener">首页</a>
+      <a class="nav-btn" href="https://music.zzzwb.com/" target="_blank" rel="noopener">音乐馆</a>
+      <a class="nav-btn" href="/app/plp/" target="_blank" rel="noopener">漂流瓶</a>
+      <a class="nav-btn" href="https://github.com/bin862324915/biaobaiqiang" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-btn" href="/about/" target="_blank" rel="noopener">关于</a>
+    </nav>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="展开菜单">
+      <span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </div>
-<div class='real_mask' style="
-		background-color: rgba(0,0,0,0.1);
-		width: 100%;
-		height: 100%;
-		position: fixed;
-		z-index: -77;
-	"></div>
-	<div id="banner_video_insert">
-	</div>	
-	<div id='vvd_banner_img'>
-	</div>
-</div>
-<div id="banner"></div>
+</header>
 
+<section class="hero" aria-hidden="true">
+  <p class="hero-eyebrow">✦ &nbsp;LOVE LETTERS UNDER THE MOON&nbsp; ✦</p>
+  <h1>把喜欢，写给星光</h1>
+  <p class="hero-sub">每一句没说出口的话，都在这里轻轻发光</p>
+  <p class="wall-count" id="wall-count"></p>
+</section>
 
-	<div class="banner" id='banner' >
+<main class="zhuti" id="wall-area" aria-label="表白卡片墙"></main>
 
-		<div class="full-bg-img" >
-
-			
-				<script>
-					var ua = navigator.userAgent;
-					var ipad = ua.match(/(iPad).*OS\s([\d_]+)/),
-						isIphone = !ipad && ua.match(/(iPhone\sOS)\s([\d_]+)/),
-						isAndroid = ua.match(/(Android)\s+([\d.]+)/),
-						isMobile = isIphone || isAndroid;
-
-					function set_video_attr(id){
-
-						var height = document.body.clientHeight
-						var width = document.body.clientWidth
-						var video_item = document.getElementById(id);
-
-						if (height / width < 0.56){
-							video_item.setAttribute('width', '100%');
-							video_item.setAttribute('height', 'auto');
-						} else {
-							video_item.setAttribute('height', '100%');
-							video_item.setAttribute('width', 'auto');
-						}
-					}
-
-					$.getJSON('./video.json', function(data){
-						if (true){
-							var video_list_length = data.length
-							var seed = Math.random()
-							index = Math.floor(seed * video_list_length)
-							
-							video_url = data[index][0]
-							pre_show_image_url = data[index][1]
-							
-							banner_obj = document.getElementById("banner")
-							banner_obj.style.cssText = "background: url('" + pre_show_image_url + "') no-repeat;"
-
-							vvd_banner_obj = document.getElementById("vvd_banner_img")
-
-							vvd_banner_content = "<img id='banner_img_item' src='" + pre_show_image_url + "' style='height: 100%; position: fixed; z-index: -999'>"
-							vvd_banner_obj.innerHTML = vvd_banner_content
-							set_video_attr('banner_img_item')
-
-							if (!isMobile) {
-								video_html_res = "<video id='video_item' style='position: fixed; z-index: -888;'  muted='muted' src=" + video_url + " autoplay='autoplay' loop='loop'></video>"
-								document.getElementById("banner_video_insert").innerHTML = video_html_res;
-								set_video_attr('video_item')
-							}
-						}
-					});
-
-					if (!isMobile){
-						$(document).ready(function () {
-							window.onresize = function () {
-								set_video_attr('video_item')
-								set_video_attr('banner_img_item')
-								}
-							});
-
-						}
-				</script>
-			
-			</div>
-		</div>
-    </div>
-
-  <div class="buju">
-
-  <div class="dingbu">
-  <div class="link">
-<a href="/" target="_blank">
-<button class="button">
-首页
-<div class="hoverEffect">
-<div>
-</div>
-</div></button>
-</a>
+<div class="empty-state" id="empty-state" hidden>
+  <div class="empty-heart">♡</div>
+  <p id="empty-text">这里还很安静，等第一句喜欢落下来。</p>
+  <button class="empty-btn" id="empty-action" type="button">写下第一句</button>
 </div>
 
-  <div class="link">
-<a href="https://music.zzzwb.com/" target="_blank">
-<button class="button">
-音乐馆
-<div class="hoverEffect">
-<div>
-</div>
-</div></button>
-</a>
-</div>
-
-  <div class="link">
-<a href="/app/plp/" target="_blank">
-<button class="button">
-漂流瓶
-<div class="hoverEffect">
-<div>
-</div>
-</div></button>
-</a>
-</div>
-
-  <div class="link">
-<a href="https://github.com/bin862324915/biaobaiqiang" target="_blank">
-<button class="button">
-GitHub
-<div class="hoverEffect">
-<div>
-</div>
-</div></button>
-</a>
+<div class="bottom-bar">
+  <div class="theme-switcher" role="group" aria-label="切换氛围">
+    <button type="button" class="theme-dot dot-night" data-theme-choice="night" title="星夜玫瑰" aria-label="星夜玫瑰" aria-pressed="true"></button>
+    <button type="button" class="theme-dot dot-sakura" data-theme-choice="sakura" title="樱花晨光" aria-label="樱花晨光" aria-pressed="false"></button>
+    <button type="button" class="theme-dot dot-lavender" data-theme-choice="lavender" title="薰衣草黄昏" aria-label="薰衣草黄昏" aria-pressed="false"></button>
+  </div>
+  <div class="fabiao">
+    <button class="shuffle-btn" id="shuffle-btn" type="button">
+      <span aria-hidden="true">↻</span><span class="shuffle-label">换一批</span>
+    </button>
+    <button class="fab-btn" id="fbyg" type="button">
+      <span class="fab-heart" aria-hidden="true">♥</span>发表一个
+    </button>
+  </div>
+  <div class="music-side">
+    <button class="Switch" id="music-switch" type="button" aria-pressed="false">
+      <span class="music-disc" aria-hidden="true">♪</span>
+    </button>
+  </div>
 </div>
 
-  <div class="link">
-<a href="/about/" target="_blank">
-<button class="button">
-关于
-<div class="hoverEffect">
-<div>
-</div>
-</div></button>
-</a>
-</div>
-
-
-
-
-    </div>
-
-  <div class="zhuti">
-
-</div>
-
-
-
-  <div class="dibu">
-<div class="fabiao" id="fbyg">
-<button>
-  <svg class="empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32"><path fill="none" d="M0 0H24V24H0z"></path><path d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2zm-3.566 15.604c.881-.556 1.676-1.109 2.42-1.701C18.335 14.533 20 11.943 20 9c0-2.36-1.537-4-3.5-4-1.076 0-2.24.57-3.086 1.414L12 7.828l-1.414-1.414C9.74 5.57 8.576 5 7.5 5 5.56 5 4 6.656 4 9c0 2.944 1.666 5.533 4.645 7.903.745.592 1.54 1.145 2.421 1.7.299.189.595.37.934.572.339-.202.635-.383.934-.571z"></path></svg>
-  <svg class="filled" height="32" width="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H24V24H0z" fill="none"></path><path d="M16.5 3C19.538 3 22 5.5 22 9c0 7-7.5 11-10 12.5C9.5 20 2 16 2 9c0-3.5 2.5-6 5.5-6C9.36 3 11 4 12 5c1-1 2.64-2 4.5-2z"></path></svg>
-  发表一个
-</button>
-</div>
-
-</div>
-
-<div class="mask" id="maskbiao">
-       <div class="bbkung" id="bbk">
-<textarea class="name" id="mynamein" placeholder="请输入你的昵称" oninput="limitCharacters(this, 5)"></textarea><br>
-  <textarea class="name" id="younamein" placeholder="请输入她/他的昵称" oninput="limitCharacters(this, 5)"></textarea><br>
-  <textarea class="zwk" id="zhengwenin" placeholder="在这里输入你想说的话..." oninput="limitCharacters(this, 150)"></textarea>
-  <div class="button-container">
-
-  <div class="link" id="qx">
-<button class="button">
-取消
-<div class="hoverEffect">
-<div>
-</div>
-</div></button>
-</div>
-
-  <div class="link" id="tj">
-<button class="button">
-提交
-<div class="hoverEffect">
-<div>
-</div>
-</div></button>
-</div>
-
-         </div>
-       </div>
+<div id="maskbiao" role="dialog" aria-modal="true" aria-labelledby="compose-title">
+  <div id="bbk">
+    <span class="wax-seal" aria-hidden="true">♥</span>
+    <div class="modal-title" id="compose-title">写下你的心意</div>
+    <p class="modal-subtitle">不用很长，真心就够了</p>
+    <div class="modal-row">
+      <div>
+        <label class="field-label" for="mynamein">你的昵称</label>
+        <input class="name" id="mynamein" type="text" maxlength="5" placeholder="你叫什么" autocomplete="off">
       </div>
-
-<div class="modal" id="modal">
-  <p id="modalText"></p>
-<button class="button"  id="closeModal">
-好的
-<div class="hoverEffect">
-<div>
-</div>
-</div></button>
-</div>
-
-
-</div>
-
-<input id="checkbox" type="checkbox">
-    <label class="Switch" for="checkbox">
-    </label>
-
-<div id="messageBox" class="center">
-  <div id="messageContent">
-    <!-- 这里显示提示信息 -->
+      <div class="modal-heart" aria-hidden="true">♥</div>
+      <div>
+        <label class="field-label" for="younamein">TA 的昵称</label>
+        <input class="name" id="younamein" type="text" maxlength="5" placeholder="TA 叫什么" autocomplete="off">
+      </div>
+    </div>
+    <div class="field-head">
+      <label class="field-label" for="zhengwenin">想对 TA 说的话</label>
+      <button class="inspire-btn" id="inspire-btn" type="button">✦ 给我一句灵感</button>
+    </div>
+    <textarea class="zwk" id="zhengwenin" maxlength="150" placeholder="把想说的话都写在这里吧…"></textarea>
+    <div class="char-count"><span id="char-now">0</span> / 150</div>
+    <div class="button-container">
+      <button id="qx" type="button">先收起来</button>
+      <button id="tj" type="button">♥ 寄出去</button>
+    </div>
   </div>
+</div>
+
+<div id="reader-mask" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+  <article class="letter-reader" id="letter-reader">
+    <span class="reader-tape" aria-hidden="true"></span>
+    <button class="sheet-close" id="reader-close" type="button" aria-label="合上这封信">✕</button>
+    <h2 id="reader-title"></h2>
+    <p id="reader-content"></p>
+    <div class="reader-footer">
+      <span class="wax-seal reader-seal" aria-hidden="true">♥</span>
+      <div class="reader-sign">
+        <p id="reader-from"></p>
+        <p id="reader-date"></p>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="modal" id="modal" role="alertdialog" aria-modal="true">
+  <p id="modalText"></p>
+  <button id="closeModal" type="button">好的</button>
+</div>
+
+<div id="messageBox" role="status" aria-live="polite">
+  <div id="messageContent"></div>
 </div>
 
 <script src="./app.js"></script>
-<script>
-window.addEventListener('load', function() {
-  var colaElement = document.getElementById('loading');
-  if (colaElement) {
-    colaElement.style.display = 'none';
-  }
-});
-</script>
-<script>
-var audio = document.getElementById("background-music");
-var checkbox = document.getElementById("checkbox");
-checkbox.addEventListener("click", function() {
-  if (audio.paused) {
-    audio.play();
-  } else {
-    audio.pause();
-  }
-});
-</script>
 <script type="text/javascript" src="https://js.users.51.la/21776611.js"></script>
 </body>
 </html>
