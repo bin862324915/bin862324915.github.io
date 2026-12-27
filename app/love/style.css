@@ -43,7 +43,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   outline:2px solid var(--rose-light); outline-offset:2px;
 }
 
-/* ---------- 天空 ---------- */
+
 .sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;
   background:
     radial-gradient(ellipse 60% 45% at 15% 78%,var(--glow-a),transparent 70%),
@@ -95,7 +95,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .hill-front{fill:var(--hill-front);transition:fill .8s}
 .vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(0,0,0,.28))}
 
-/* ---------- 顶部栏 ---------- */
+
 .topbar{position:fixed;top:0;left:0;right:0;z-index:50;
   display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:16px clamp(16px,4vw,40px) 8px}
@@ -106,7 +106,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .brand-text{font-family:var(--hand);font-size:23px;letter-spacing:3px;line-height:1;
   display:flex;flex-direction:column;gap:3px}
 .brand-text small{font-family:var(--serif);font-size:8px;letter-spacing:4px;color:var(--text-soft)}
-/* 导航默认收起，鼠标移入 / 键盘聚焦 / 点击时展开 */
+
 .nav-wrap{display:flex;align-items:center;gap:8px;padding:8px;margin:-8px}
 .dingbu{display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-end;
   max-width:0;opacity:0;visibility:hidden;overflow:hidden;
@@ -139,13 +139,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .nav-wrap:hover .nav-toggle-icon i:nth-child(3),
 .nav-wrap.open .nav-toggle-icon i:nth-child(3){transform:translateY(-5.3px) rotate(-45deg)}
 
-/* 触屏没有真正的悬停，只认点击展开，避免点第二次收不起来 */
+
 @media (hover:none){
   .nav-wrap:hover:not(.open) .dingbu{max-width:0;opacity:0;visibility:hidden;pointer-events:none}
   .nav-wrap:hover:not(.open) .nav-toggle-icon i{transform:none;opacity:1}
 }
 
-/* ---------- 标题 ---------- */
+
 .hero{position:fixed;top:76px;left:0;right:0;z-index:5;text-align:center;
   pointer-events:none;padding:0 16px}
 .hero-eyebrow{font-size:10px;letter-spacing:5px;color:var(--text-soft)}
@@ -154,7 +154,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .hero-sub{font-size:clamp(12px,1.6vw,14px);letter-spacing:3px;color:var(--text-soft)}
 .wall-count{margin-top:7px;font-size:11px;letter-spacing:2px;color:var(--rose-light);min-height:15px}
 
-/* ---------- 卡片墙：月下情书 ---------- */
+
 .zhuti{position:fixed;inset:0;z-index:10}
 .son{position:absolute;width:clamp(196px,21vw,238px);cursor:grab;user-select:none;
   -webkit-user-select:none;touch-action:none;
@@ -177,12 +177,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @keyframes paperFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 .son:hover .paper,.son.dragging .paper{animation-play-state:paused}
 .son.dragging .paper{box-shadow:0 26px 60px rgba(0,0,0,.5),0 0 0 2px rgba(244,160,184,.65)}
-/* 和纸胶带 */
+
 .paper::before{content:'';position:absolute;top:-11px;left:50%;width:78px;height:22px;
   transform:translateX(-50%) rotate(-3deg);border-radius:2px;
   background:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 6px,rgba(255,255,255,.28) 6px 12px),rgba(244,160,184,.55);
   box-shadow:0 2px 6px rgba(0,0,0,.12)}
-/* 虚线内框，像信纸 */
+
 .paper::after{content:'';position:absolute;inset:7px;border:1px dashed rgba(160,80,115,.30);
   border-radius:4px 13px 4px 13px;pointer-events:none}
 .tone-0 .paper{background:linear-gradient(155deg,#fff3f6,#ffd9e5)}
@@ -201,7 +201,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .card-date{margin-top:10px;font-size:10px;letter-spacing:1px;color:rgba(122,63,92,.62);
   text-align:right;position:relative;z-index:1}
 
-/* ---------- 空状态 ---------- */
+
 .empty-state{position:fixed;left:50%;top:56%;transform:translate(-50%,-50%);z-index:20;
   text-align:center;padding:34px 42px;border-radius:24px;background:var(--glass);
   border:1px solid var(--glass-border);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
@@ -211,7 +211,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   border-radius:100px;padding:11px 30px;font-size:14px;letter-spacing:2px;cursor:pointer;
   box-shadow:0 8px 26px rgba(232,104,138,.5)}
 
-/* ---------- 底部控制 ---------- */
+
 .bottom-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;
   display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
   padding:0 clamp(16px,4vw,36px) calc(24px + env(safe-area-inset-bottom));
@@ -250,7 +250,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .fab-heart{display:inline-block;animation:heartbeat 1.4s ease infinite}
 @keyframes heartbeat{0%,100%{transform:scale(1)}28%{transform:scale(1.35)}55%{transform:scale(1.12)}}
 
-/* 音乐按钮：玻璃圆钮 + 黑胶唱片，播放时转动（与预览版一致） */
+
 .music-side{display:flex;align-items:center;gap:11px}
 .music-caption{display:flex;flex-direction:column;align-items:flex-end;gap:2px;
   color:var(--text-soft);line-height:1.25;pointer-events:none}
@@ -278,7 +278,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .Switch.playing .music-disc{animation:discSpin 4.5s linear infinite}
 @keyframes discSpin{to{transform:rotate(360deg)}}
 
-/* ---------- 情书弹窗（写 / 读 共用） ---------- */
+
 #maskbiao,#reader-mask{position:fixed;inset:0;z-index:100;display:flex;
   align-items:center;justify-content:center;padding:16px;
   background:rgba(12,4,22,.66);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
@@ -328,7 +328,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #tj:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(192,48,96,.5)}
 #tj:disabled{opacity:.6;cursor:wait}
 
-/* 读信信封：薄荷绿信纸 + 胶带 + 虚线边 + 左下火漆印 + 右下落款 */
+
 .letter-reader{width:560px;overflow:visible;min-height:340px;
   display:flex;flex-direction:column;
   background:linear-gradient(150deg,#e9f9ed,#d9f3e0 55%,#cdeeda);
@@ -365,7 +365,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .sheet-close:hover{background:linear-gradient(135deg,var(--rose),var(--rose-deep));
   color:#fff;transform:rotate(90deg)}
 
-/* ---------- 提示 / Toast / Loading ---------- */
+
 .modal{position:fixed;top:46%;left:50%;z-index:200;min-width:280px;max-width:calc(100vw - 32px);
   transform:translate(-50%,-50%) scale(.94);opacity:0;pointer-events:none;
   background:linear-gradient(160deg,#fffaf4,#ffe6ef);color:#5a2742;border-radius:22px;
@@ -390,7 +390,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   text-shadow:0 0 34px rgba(232,104,138,.8)}
 #loading p{color:var(--text-soft);font-size:13px;letter-spacing:3px}
 
-/* 鼠标爱心拖尾 / 点击爱心 */
+
 .trail-heart{position:fixed;z-index:400;pointer-events:none;color:var(--rose-light);
   will-change:transform,opacity;animation:trailFloat 1.15s ease-out forwards}
 @keyframes trailFloat{
@@ -408,12 +408,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 ::-webkit-scrollbar-thumb{background:var(--rose);border-radius:4px}
 ::-webkit-scrollbar-track{background:transparent}
 
-/* ---------- 手机 ---------- */
+
 @media (max-width:720px){
   .topbar{padding:12px 14px 4px;align-items:flex-start}
   .brand-text{font-size:19px}
   .brand-heart{width:32px;height:32px;font-size:14px}
-  /* 手机没有悬停：点「菜单」在下方展开成一列 */
+
   .nav-wrap{position:relative}
   .dingbu{position:absolute;right:8px;top:calc(100% + 2px);flex-direction:column;
     align-items:stretch;gap:7px;max-width:none;width:132px;padding:10px;
@@ -451,7 +451,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .hero-sub,.wall-count{display:none}
 }
 
-/* ---------- 减少动态 ---------- */
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
     transition-duration:.01ms!important}

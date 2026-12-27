@@ -1,0 +1,464 @@
+/* ============================================================
+   漂流瓶 · 月下大海
+   与表白墙「月下情书」同源的夜空，但换成海：深蓝夜空 + 月光海面
+   + 羊皮纸信。纯 CSS 场景，无图片依赖。
+   ============================================================ */
+:root{
+  --ink:#eaf6ff;
+  --ink-dim:rgba(234,246,255,.72);
+  --teal:#2dd4bf;
+  --teal-deep:#0d9488;
+  --paper:#fdf6e0;
+  --paper-ink:#4a3f28;
+  --paper-dim:#9a8a63;
+  --font-letter:"LXGW WenKai Screen","LXGW WenKai","霞鹜文楷","STKaiti","KaiTi","楷体","Songti SC",serif;
+  --shadow:0 24px 60px rgba(2,12,28,.55);
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);
+  overflow:hidden;
+  background:linear-gradient(180deg,#04102a 0%,#07264a 34%,#0a3d63 58%,#0b4a68 100%);
+  -webkit-font-smoothing:antialiased;
+  /* 全页文字不可选，像一幅画；只有瓶子正文可以选中复制 */
+  -webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;
+}
+.letter-body,.field input,.field textarea{
+  -webkit-user-select:text;user-select:text;
+  -webkit-touch-callout:default;
+}
+img,svg{-webkit-user-drag:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 场景 ---------- */
+.scene{
+  position:fixed;inset:0;overflow:hidden;pointer-events:none;
+  /* 鼠标视差（JS 设置 --px/--py），放大一点避免露边 */
+  transform:translate(var(--px,0),var(--py,0)) scale(1.04);
+  will-change:transform;
+}
+.stars{position:absolute;inset:0 0 42% 0}
+.star{
+  position:absolute;border-radius:50%;background:#fff8dc;
+  animation:twinkle var(--d,3s) ease-in-out infinite;
+}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+
+/* 流星：恢复最初的样式——一道干净的白色光痕，头亮尾淡。
+   JS 随机生成，长短和出现时刻各不相同。 */
+.meteors{position:absolute;inset:0;overflow:hidden}
+.shooting-star{
+  position:absolute;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,#fff,transparent);
+  transform:rotate(-32deg);
+  animation:shoot var(--dur,1.4s) ease-out forwards;
+}
+@keyframes shoot{
+  0%{opacity:0;transform:rotate(-32deg) translateX(0)}
+  12%{opacity:1}
+  100%{opacity:0;transform:rotate(-32deg) translateX(calc(var(--dist,46vw) * -1))}
+}
+
+.moon{
+  position:absolute;top:7%;right:13%;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(circle at 38% 36%,#fffbe8,#f7e7b4 58%,#ecd28f);
+  box-shadow:0 0 42px 14px rgba(250,230,170,.45),0 0 130px 60px rgba(250,230,170,.16);
+}
+.moon::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:
+    radial-gradient(circle at 62% 58%,rgba(210,185,120,.35) 0 9%,transparent 10%),
+    radial-gradient(circle at 34% 66%,rgba(210,185,120,.3) 0 6%,transparent 7%),
+    radial-gradient(circle at 70% 30%,rgba(210,185,120,.28) 0 5%,transparent 6%);
+}
+/* ---------- 沉浸式大海 ----------
+   海面占下半屏多：地平线微光、月光光路、水面碎光、
+   缓慢流动的海水纹理、三层波浪、底部深海渐暗，
+   再加全屏暗角和鼠标视差，让人像站在海边。 */
+.sea{
+  position:absolute;left:0;right:0;bottom:0;height:46%;
+  background:
+    radial-gradient(120% 90% at 78% 0%,rgba(94,234,212,.20),transparent 55%),
+    linear-gradient(180deg,rgba(16,105,135,.62),#073a5a 34%,#052c47 68%,#031e33);
+  overflow:hidden;
+}
+/* 海水纹理：两层光纹反向缓慢流动 */
+.sea::before{
+  content:"";position:absolute;inset:-40% -20%;
+  background:
+    repeating-radial-gradient(ellipse 180px 26px at 30% 40%,rgba(160,235,225,.07) 0 2px,transparent 3px 46px),
+    repeating-radial-gradient(ellipse 240px 34px at 72% 62%,rgba(140,220,255,.06) 0 2px,transparent 3px 58px);
+  animation:seaFlow 26s ease-in-out infinite alternate;
+}
+.sea::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(1,10,22,.55));
+}
+@keyframes seaFlow{
+  from{transform:translateX(-2.5%) translateY(0)}
+  to{transform:translateX(2.5%) translateY(1.6%)}
+}
+.horizon{
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(190,240,235,.55) 30%,rgba(255,244,200,.8) 76%,transparent);
+  filter:blur(1px);
+}
+/* 水面碎光：JS 生成的小光痕，一闪一闪 */
+.sea-sparkles{position:absolute;inset:0}
+.sparkle{
+  position:absolute;height:2px;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(220,250,245,.9),transparent);
+  animation:sparkle var(--d,3s) ease-in-out infinite;
+}
+@keyframes sparkle{
+  0%,100%{opacity:0;transform:scaleX(.5)}
+  50%{opacity:var(--a,.8);transform:scaleX(1)}
+}
+.vignette{
+  position:fixed;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse 105% 88% at 50% 42%,transparent 58%,rgba(1,8,20,.5));
+}
+.moon-path{
+  position:absolute;top:0;bottom:0;right:calc(13% + 8px);width:76px;
+  background:linear-gradient(180deg,rgba(255,240,190,.34),rgba(255,240,190,.05));
+  filter:blur(7px);
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);
+  animation:shimmer 3.6s ease-in-out infinite;
+}
+@keyframes shimmer{0%,100%{opacity:.65}50%{opacity:1}}
+.wave{position:absolute;left:0;width:200%;height:110px;bottom:calc(100% - 62px)}
+.wave path{fill:rgba(16,110,140,.4)}
+.wave-back{animation:waveMove 17s linear infinite}
+.wave-mid{bottom:calc(100% - 48px);animation:waveMove 11s linear infinite reverse}
+.wave-mid path{fill:rgba(10,84,116,.55)}
+.wave-front{bottom:calc(100% - 34px);animation:waveMove 7.5s linear infinite}
+.wave-front path{fill:rgba(6,58,88,.8)}
+@keyframes waveMove{to{transform:translateX(-50%)}}
+
+/* ---------- 随海水漂流的瓶子 ----------
+   JS 不断生成：从一侧漂入、随波起伏摇晃、漂到另一侧渐渐消失，
+   像真实海面上来来往往的漂流瓶。远处的瓶子更小更淡。 */
+.drift-sea{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.drift-bottle{
+  position:absolute;left:0;opacity:0;will-change:transform,opacity;
+  animation:driftAcross var(--travel,70s) linear forwards;
+}
+.drift-bottle.reverse{animation-name:driftAcrossRev}
+.drift-bottle .bob{
+  display:block;animation:bob var(--bob,5s) ease-in-out infinite;
+}
+.drift-bottle svg{
+  display:block;width:100%;height:auto;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.35));
+}
+/* 瓶子身下的小水纹 */
+.drift-bottle::after{
+  content:"";position:absolute;left:50%;bottom:-9px;
+  width:130%;height:16px;border-radius:50%;
+  border:1.5px solid rgba(170,240,230,.4);
+  transform:translateX(-50%);
+  animation:driftRipple var(--bob,5s) ease-out infinite;
+}
+@keyframes driftAcross{
+  0%{transform:translateX(-14vw);opacity:0}
+  7%{opacity:var(--alpha,.9)}
+  88%{opacity:var(--alpha,.9)}
+  100%{transform:translateX(114vw);opacity:0}
+}
+@keyframes driftAcrossRev{
+  0%{transform:translateX(114vw);opacity:0}
+  7%{opacity:var(--alpha,.9)}
+  88%{opacity:var(--alpha,.9)}
+  100%{transform:translateX(-14vw);opacity:0}
+}
+@keyframes driftRipple{
+  0%{transform:translateX(-50%) scale(.55);opacity:.75}
+  100%{transform:translateX(-50%) scale(1.35);opacity:0}
+}
+/* 瓶子斜躺在水面上晃动：--tilt 是斜躺的角度（漂流瓶接近横躺），
+   --rock 是左右摇晃的幅度，同时随波上下起伏。 */
+@keyframes bob{
+  0%,100%{translate:0 2px;rotate:calc(var(--tilt,65deg) - var(--rock,8deg))}
+  50%{translate:0 -9px;rotate:calc(var(--tilt,65deg) + var(--rock,8deg))}
+}
+
+/* ---------- 右上角导航（与表白墙一致） ----------
+   默认只显示「☰ 菜单」胶囊，悬停 / 聚焦 / 点击时向左展开，
+   汉堡图标变成 ×；触屏只认点击，避免点第二次收不起来。 */
+.nav-wrap{
+  position:fixed;top:16px;right:16px;z-index:20;
+  display:flex;align-items:center;gap:8px;padding:8px;margin:-8px;
+}
+.nav{
+  display:flex;gap:6px;flex-wrap:nowrap;justify-content:flex-end;
+  max-width:0;opacity:0;visibility:hidden;overflow:hidden;
+  transform:translateX(14px);pointer-events:none;
+  transition:max-width .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,
+    transform .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s;
+}
+.nav-wrap:hover .nav,.nav-wrap:focus-within .nav,.nav-wrap.open .nav{
+  max-width:560px;opacity:1;visibility:visible;transform:translateX(0);
+  pointer-events:auto;transition-delay:0s;
+}
+.nav a{
+  padding:7px 18px;border-radius:999px;font-size:13.5px;white-space:nowrap;
+  color:var(--ink-dim);background:rgba(8,34,58,.5);
+  border:1px solid rgba(190,230,255,.22);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:background .25s,border-color .25s,color .25s,transform .2s;
+}
+.nav a:hover{
+  background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.6);
+  color:#fff;
+}
+.nav-toggle{
+  display:flex;align-items:center;gap:8px;flex:none;
+  padding:8px 16px 8px 14px;border-radius:999px;
+  font-size:13.5px;letter-spacing:.18em;color:var(--ink-dim);
+  background:rgba(8,34,58,.5);border:1px solid rgba(190,230,255,.22);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:background .25s,border-color .25s,color .25s;
+}
+.nav-toggle:hover,.nav-wrap.open .nav-toggle{
+  background:rgba(45,212,191,.22);border-color:rgba(94,234,212,.6);color:#fff;
+}
+.nav-toggle-icon{display:flex;flex-direction:column;gap:3.5px;width:15px}
+.nav-toggle-icon i{
+  display:block;height:1.8px;border-radius:2px;background:currentColor;
+  transition:transform .3s ease,opacity .2s ease;
+}
+.nav-wrap:hover .nav-toggle-icon i:nth-child(1),
+.nav-wrap.open .nav-toggle-icon i:nth-child(1){transform:translateY(5.3px) rotate(45deg)}
+.nav-wrap:hover .nav-toggle-icon i:nth-child(2),
+.nav-wrap.open .nav-toggle-icon i:nth-child(2){opacity:0}
+.nav-wrap:hover .nav-toggle-icon i:nth-child(3),
+.nav-wrap.open .nav-toggle-icon i:nth-child(3){transform:translateY(-5.3px) rotate(-45deg)}
+@media (hover:none){
+  .nav-wrap:hover:not(.open) .nav{max-width:0;opacity:0;visibility:hidden;pointer-events:none}
+  .nav-wrap:hover:not(.open) .nav-toggle-icon i{transform:none;opacity:1}
+}
+
+/* ---------- 音乐按钮：右下角 ---------- */
+.music-btn{
+  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:20;
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(8,34,58,.5);border:1px solid rgba(190,230,255,.22);
+  backdrop-filter:blur(12px);display:grid;place-items:center;
+}
+.disc{
+  width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle,#f7e7b4 0 22%,#123a5c 23% 62%,#0a2742 63%);
+  border:1px solid rgba(220,245,255,.4);
+}
+.music-btn.playing .disc{animation:spin 3.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- 主舞台 ---------- */
+.stage{
+  position:relative;z-index:5;height:100dvh;
+  display:flex;flex-direction:column;align-items:center;
+  padding:40px 20px 34px;text-align:center;
+}
+.hero{
+  position:fixed;top:18px;left:22px;z-index:20;text-align:left;pointer-events:none;
+}
+.hero h1{
+  font-family:var(--font-letter);
+  font-size:clamp(30px,4.6vw,42px);letter-spacing:.3em;
+  font-weight:700;color:#fffdf2;
+  text-shadow:0 0 34px rgba(255,238,180,.45),0 4px 22px rgba(0,0,0,.4);
+}
+.tagline{font-family:var(--font-letter);margin-top:7px;font-size:13.5px;letter-spacing:.2em;color:var(--ink-dim)}
+
+
+.actions{display:flex;gap:16px;margin-top:auto;padding-top:44px;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:14px 34px;border-radius:999px;font-size:16px;font-weight:600;
+  letter-spacing:.14em;transition:transform .2s,box-shadow .2s,opacity .2s;
+}
+.btn svg{width:20px;height:20px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.btn-primary{
+  color:#04332e;background:linear-gradient(135deg,#5eead4,#2dd4bf 55%,#14b8a6);
+  box-shadow:0 14px 34px rgba(45,212,191,.38),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn-ghost{
+  color:var(--ink);background:rgba(10,44,70,.5);
+  border:1px solid rgba(190,230,255,.35);backdrop-filter:blur(10px);
+}
+.btn-soft{color:#0f766e;background:rgba(45,212,191,.16);border:1px solid rgba(13,148,136,.35)}
+.hint{margin-top:22px;font-size:13px;letter-spacing:.12em;color:rgba(234,246,255,.55)}
+
+/* ---------- 信纸卡片（捞瓶 / 投瓶共用） ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:20px;
+  background:rgba(3,16,34,.55);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+}
+.overlay[hidden]{display:none}
+.letter{
+  position:relative;width:min(480px,100%);max-height:calc(100dvh - 40px);overflow:auto;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 31px,rgba(180,155,95,.14) 31px 32px),
+    linear-gradient(165deg,#fffaf0,var(--paper) 55%,#f6ead0);
+  color:var(--paper-ink);border-radius:8px;font-family:var(--font-letter);
+  border:1.5px dashed rgba(160,130,75,.5);
+  outline:6px solid var(--paper);outline-offset:-13px;
+  box-shadow:var(--shadow);
+  padding:42px 38px 30px;
+  animation:letterIn .5s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes letterIn{
+  from{opacity:0;transform:translateY(46px) rotate(-2.4deg) scale(.94)}
+  to{opacity:1;transform:none}
+}
+.letter.closing{animation:letterOut .38s ease-in forwards}
+@keyframes letterOut{
+  to{opacity:0;transform:translateY(70px) rotate(2deg) scale(.92)}
+}
+.tape{
+  position:absolute;top:-13px;left:50%;width:118px;height:28px;
+  transform:translateX(-50%) rotate(-2deg);
+  background:rgba(153,225,205,.55);border-left:2px dashed rgba(255,255,255,.6);
+  border-right:2px dashed rgba(255,255,255,.6);border-radius:2px;
+}
+.close-btn{
+  position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;
+  background:#fff;color:#8a7a52;font-size:15px;line-height:1;
+  box-shadow:0 4px 14px rgba(90,70,30,.25);transition:transform .2s;
+}
+.close-btn:hover{transform:rotate(90deg)}
+.letter-kicker{font-size:13px;letter-spacing:.3em;color:var(--teal-deep);text-align:center}
+.letter h2{
+  margin-top:4px;text-align:center;
+  font-size:24px;font-weight:700;line-height:1.5;
+}
+.letter-body{
+  margin-top:22px;min-height:96px;
+  font-size:18.5px;line-height:2;white-space:pre-wrap;word-break:break-word;
+}
+.letter-foot{
+  margin-top:26px;display:flex;align-items:flex-end;justify-content:space-between;
+}
+.seal{
+  width:72px;height:48px;display:grid;place-items:center;flex:none;
+}
+.seal svg{
+  width:32px;height:auto;transform:rotate(-68deg);
+  filter:drop-shadow(0 5px 8px rgba(90,70,30,.35));
+}
+.letter-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
+.letter-meta span{font-size:17px}
+.letter-meta time{font-size:12.5px;color:var(--paper-dim);letter-spacing:.06em}
+.letter-actions{display:flex;gap:14px;margin-top:28px}
+.letter-actions .btn{flex:1;justify-content:center;padding:13px 10px;font-size:15px}
+
+/* ---------- 表单 ---------- */
+.field{display:block;margin-top:22px;position:relative}
+.field-label{display:block;margin-bottom:9px;font-size:13.5px;letter-spacing:.24em;color:#8a7a52}
+.field input,.field textarea{
+  width:100%;padding:13px 16px;border-radius:14px;
+  border:1.5px solid rgba(160,130,75,.4);background:rgba(255,255,255,.72);
+  font:inherit;font-size:15.5px;color:var(--paper-ink);outline:none;
+  transition:border-color .2s,box-shadow .2s;resize:vertical;
+}
+.field textarea{line-height:1.8;min-height:118px}
+.field input:focus,.field textarea:focus{
+  border-color:var(--teal-deep);box-shadow:0 0 0 4px rgba(45,212,191,.22);
+}
+.field.invalid input,.field.invalid textarea{border-color:#d9534f;animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.counter{
+  position:absolute;right:6px;bottom:-20px;font-size:12px;color:var(--paper-dim);
+}
+.counter.over{color:#d9534f;font-weight:700}
+.form-card h2{margin-top:12px}
+.form-card .letter-actions{margin-top:36px}
+
+/* ---------- 扔瓶入海：JS 物理抛物线驱动 ----------
+   瓶子从画面下方被抛向海平线远方：水平匀速、垂直受重力，
+   越飞越小（透视），落水时溅起水花和一圈圈涟漪。 */
+.flying-bottle{
+  position:fixed;left:0;top:0;width:58px;z-index:50;pointer-events:none;
+  opacity:0;will-change:transform,opacity;
+  filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));
+}
+.flying-bottle svg{display:block;width:100%;height:auto}
+.splash{
+  position:fixed;z-index:49;pointer-events:none;
+  width:0;height:0;
+}
+.splash .ring{
+  position:absolute;left:0;top:0;border-radius:50%;
+  border:2px solid rgba(190,245,238,.85);
+  transform:translate(-50%,-50%) scale(.15);
+  animation:splashRing 1.15s ease-out forwards;
+}
+.splash .drop{
+  position:absolute;left:0;top:0;width:4px;height:4px;border-radius:50%;
+  background:rgba(225,252,248,.95);
+  animation:splashDrop .62s cubic-bezier(.2,.7,.4,1) forwards;
+}
+@keyframes splashRing{
+  0%{width:26px;height:8px;opacity:.95;transform:translate(-50%,-50%) scale(.15)}
+  100%{width:150px;height:38px;opacity:0;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes splashDrop{
+  0%{opacity:1;transform:translate(-50%,-50%) translate(0,0) scale(1)}
+  45%{opacity:1;transform:translate(-50%,-50%) translate(calc(var(--dx) * .6),calc(var(--up) * -1)) scale(.9)}
+  100%{opacity:0;transform:translate(-50%,-50%) translate(var(--dx),7px) scale(.35)}
+}
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;top:78px;left:50%;z-index:60;
+  transform:translate(-50%,-16px);opacity:0;pointer-events:none;
+  max-width:min(88vw,460px);padding:12px 24px;border-radius:999px;text-align:center;
+  background:rgba(6,34,54,.88);border:1px solid rgba(160,230,220,.4);
+  color:#eafffa;font-size:14.5px;letter-spacing:.05em;
+  box-shadow:0 14px 36px rgba(0,0,0,.4);
+  transition:opacity .35s,transform .35s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 移动端 ---------- */
+@media (max-width:640px){
+  .stage{padding-top:36px;padding-bottom:26px}
+  .hero{top:12px;left:14px}
+  .hero h1{font-size:27px}
+  .tagline{font-size:11.5px;max-width:58vw}
+  /* 手机没有悬停：点「菜单」在下方展开成一列（同表白墙） */
+  .nav-wrap{top:12px;right:12px}
+  .nav{
+    position:absolute;right:8px;top:calc(100% + 2px);flex-direction:column;
+    align-items:stretch;gap:7px;max-width:none;width:132px;padding:10px;
+    border-radius:18px;background:rgba(8,34,58,.62);
+    border:1px solid rgba(190,230,255,.22);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    transform:translateY(-8px);
+    transition:opacity .28s ease,transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s;
+  }
+  .nav-wrap:hover .nav,.nav-wrap:focus-within .nav,.nav-wrap.open .nav{
+    max-width:none;transform:translateY(0);
+  }
+  .nav a{padding:9px 13px;font-size:13px;text-align:center}
+  .nav-toggle{padding:7px 14px 7px 12px;font-size:13px}
+  .music-btn{right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:42px;height:42px}
+  .moon{width:64px;height:64px;top:9%;right:9%}
+  .actions{gap:12px;padding-top:36px}
+  .btn{padding:13px 26px;font-size:15px}
+  .letter{padding:38px 26px 26px}
+  .letter-body{font-size:16.5px}
+  .hint{display:none}
+}
+
+/* ---------- 减少动态 ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

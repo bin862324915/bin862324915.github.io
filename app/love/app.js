@@ -23,13 +23,13 @@ let topZ = 20;
 let loadFailed = false;
 let submitting = false;
 
-/* ---------------- 工具 ---------------- */
+
 function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-/* 正文里存的是 <br> 换行：先转义防 XSS，再把 <br> 还原 */
+
 function renderText(str) {
   return escapeHtml(str).replace(/&lt;br\s*\/?&gt;/gi, '<br>');
 }
@@ -64,7 +64,7 @@ function hideAlert() { alertModal.classList.remove('show'); }
 $('#closeModal').addEventListener('click', hideAlert);
 alertModal.addEventListener('click', (e) => { if (e.target === alertModal) hideAlert(); });
 
-/* ---------------- 爱心特效 ---------------- */
+
 const HEART_COLORS = ['#f2789c', '#e8688a', '#f4a0b8', '#c9a8ff', '#f5c97a'];
 function burstHearts(x, y, count = 12) {
   if (REDUCED_MOTION) return;
@@ -102,7 +102,7 @@ wall.addEventListener('pointerdown', (e) => {
   if (e.target === wall) burstHearts(e.clientX, e.clientY, 8);
 });
 
-/* ---------------- 星空 / 花瓣 ---------------- */
+
 function buildSky() {
   const starLayer = $('#stars-layer');
   const petalLayer = $('#petals-layer');
@@ -129,7 +129,7 @@ function buildSky() {
   }
 }
 
-/* ---------------- 氛围主题 ---------------- */
+
 function applyTheme(name) {
   document.body.dataset.theme = name;
   document.querySelectorAll('[data-theme-choice]').forEach((btn) => {
@@ -149,7 +149,7 @@ try {
   if (['night', 'sakura', 'lavender'].includes(saved)) applyTheme(saved);
 } catch (_) { /* 忽略 */ }
 
-/* ---------------- 卡片墙 ---------------- */
+
 function batchCapacity() {
   const W = window.innerWidth, H = window.innerHeight;
   const cardW = W <= 720 ? 168 : clamp(W * 0.21, 196, 238);
@@ -214,7 +214,7 @@ function renderBatch(animate = true) {
     return card;
   });
 
-  /* 分格 + 抖动摆放：像随手贴上去的，但不会全堆在一起 */
+
   const W = window.innerWidth, H = window.innerHeight;
   const cells = [];
   for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push([c, r]);
@@ -243,7 +243,7 @@ shuffleBtn.addEventListener('click', () => {
   renderBatch(true);
 });
 
-/* 拖拽（鼠标 + 触摸）；没拖动就当点击，打开阅读 */
+
 function makeDraggable(card, record) {
   let startX = 0, startY = 0, origX = 0, origY = 0, moved = false, dragging = false;
   card.addEventListener('pointerdown', (e) => {
@@ -272,7 +272,7 @@ function makeDraggable(card, record) {
   card.addEventListener('pointercancel', () => { dragging = false; card.classList.remove('dragging'); });
 }
 
-/* ---------------- 阅读单张 ---------------- */
+
 function formatReaderDate(value) {
   if (!value) return '';
   const d = new Date(String(value).replace(' ', 'T'));
@@ -292,7 +292,7 @@ function closeReader() { readerMask.classList.remove('show'); }
 $('#reader-close').addEventListener('click', closeReader);
 readerMask.addEventListener('click', (e) => { if (e.target === readerMask) closeReader(); });
 
-/* ---------------- 写表白 ---------------- */
+
 function openCompose() {
   composeMask.classList.add('show');
   setTimeout(() => mynameInput.focus(), 120);
@@ -380,7 +380,7 @@ submitBtn.addEventListener('click', async () => {
   }
 });
 
-/* ---------------- 加载留言 ---------------- */
+
 async function loadMessages() {
   loadFailed = false;
   try {
@@ -413,7 +413,7 @@ function hideLoading() {
 }
 setTimeout(hideLoading, 4500); /* 接口再慢也不一直挡着页面 */
 
-/* ---------------- 导航菜单：悬停展开，点击也可切换 ---------------- */
+
 const navWrap = $('#nav-wrap');
 const navToggle = $('#nav-toggle');
 function setNavOpen(open) {
@@ -428,7 +428,7 @@ document.addEventListener('pointerdown', (e) => {
   if (navWrap.classList.contains('open') && !navWrap.contains(e.target)) setNavOpen(false);
 });
 
-/* ---------------- 音乐 ---------------- */
+
 const audio = $('#background-music');
 const musicSwitch = $('#music-switch');
 let isPlaying = false;
@@ -468,7 +468,7 @@ musicSwitch.addEventListener('click', async () => {
   }
 });
 
-/* ---------------- 其他 ---------------- */
+
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeCompose(false); closeReader(); hideAlert(); setNavOpen(false);

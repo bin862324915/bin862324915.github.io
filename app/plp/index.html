@@ -1,204 +1,149 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <link rel="stylesheet" type="text/css" href="css/style.css">
-  <link rel="icon" href="img/favicon.png" type="image/png">
-<meta name="description" content="基于leancloud开发的一款网页应用，漂流瓶，结合css，JavaScript，实现静态网页的交互应用">
-<meta name="keywords" content="漂流瓶，前端技术，个人博客，网页应用">
-<meta property="og:image" content="/img/plp.png">
-<meta name="author" content="Wenbin">
-  <script src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js"></script>
-<link rel="stylesheet" href="https://lib.baomitu.com/lxgw-wenkai-screen-webfont/1.7.0/style.min.css" />
-<audio id="background-music" autoplay loop>
-  <source src="https://music.163.com/song/media/outer/url?id=468800.mp3" type="audio/mpeg">
-</audio>
-  <title>漂流瓶 - Wenbin&#39;s blog</title>
-<script>
-var _hmt = _hmt || [];
-(function() {
-  var hm = document.createElement("script");
-  hm.src = "https://hm.baidu.com/hm.js?fc042ea472909a0f1ed5b8837d744fa6";
-  var s = document.getElementsByTagName("script")[0]; 
-  s.parentNode.insertBefore(hm, s);
-})();
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9108901944812066"
-     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>漂流瓶 - Wenbin's blog</title>
+<meta name="description" content="把心事装进漂流瓶，交给大海；再捞起一个陌生人的故事。">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/lxgw-wenkai-screen-webfont/1.6.0/style.min.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="mask" id="loading">
-<svg viewBox="0 0 205 615" class="cola">
-  <path d="M47 595c-8 0-26-6-26-34V261c0-17 9-29 16-38s16-28 16-28L68 59l-4-5s3-30 7-36 14-6 32-6 28 0 32 6 7 36 7 36l-4 5 15 136s9 19 16 28 16 21 16 38v300c0 28-18 34-26 34H47z"></path>
-<p>loading...</p>
+
+
+<div class="scene" aria-hidden="true">
+  <div class="stars" id="stars"></div>
+  <div class="meteors" id="meteors"></div>
+  <div class="moon"></div>
+  <div class="sea">
+    <div class="horizon"></div>
+    <div class="moon-path"></div>
+    <div class="sea-sparkles" id="seaSparkles"></div>
+    <svg class="wave wave-back" viewBox="0 0 2880 180" preserveAspectRatio="none">
+      <path d="M0,90 C240,40 480,140 720,90 C960,40 1200,140 1440,90 C1680,40 1920,140 2160,90 C2400,40 2640,140 2880,90 L2880,180 L0,180 Z"/>
+    </svg>
+    <svg class="wave wave-mid" viewBox="0 0 2880 180" preserveAspectRatio="none">
+      <path d="M0,100 C240,150 480,50 720,100 C960,150 1200,50 1440,100 C1680,150 1920,50 2160,100 C2400,150 2640,50 2880,100 L2880,180 L0,180 Z"/>
+    </svg>
+    <svg class="wave wave-front" viewBox="0 0 2880 180" preserveAspectRatio="none">
+      <path d="M0,110 C300,60 540,160 840,110 C1140,60 1380,160 1680,110 C1980,60 2220,160 2520,110 C2640,90 2760,120 2880,110 L2880,180 L0,180 Z"/>
+    </svg>
+  </div>
+</div>
+
+
+<div class="drift-sea" id="driftSea" aria-hidden="true"></div>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="bottleShape">
+      <rect x="24" y="2" width="12" height="14" rx="3" fill="#c99a5b"/>
+      <rect x="24" y="2" width="12" height="5" rx="2.5" fill="#b5854a"/>
+      <path d="M23 16 L23 34 C23 44 12 50 12 64 L12 96 C12 104 17 108 24 108 L36 108 C43 108 48 104 48 96 L48 64 C48 50 37 44 37 34 L37 16 Z"
+            fill="rgba(168,230,220,.28)" stroke="rgba(220,255,248,.75)" stroke-width="2"/>
+      <rect x="21" y="58" width="18" height="34" rx="4" fill="#fdf3d8" transform="rotate(-6 30 75)"/>
+      <path d="M21 68 L39 64 M21 76 L39 72 M21 84 L36 81" stroke="#d8b978" stroke-width="2" stroke-linecap="round"/>
+      <path d="M18 40 C16 58 16 84 19 100" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
 </svg>
 
-    </div>
 
-<div class='real_mask' style="
-		background-color: rgba(0,0,0,0.1);
-		width: 100%;
-		height: 100%;
-		position: fixed;
-		z-index: -77;
-	"></div>
-	<div id="banner_video_insert">
-	</div>	
-	<div id='vvd_banner_img'>
-	</div>
+<div class="nav-wrap" id="navWrap">
+  <nav class="nav" id="siteNav" aria-label="站内导航">
+    <a href="/">首页</a>
+    <a href="https://music.zzzwb.com/">音乐馆</a>
+    <a href="/app/love/">表白墙</a>
+    <a href="https://github.com/bin862324915" target="_blank" rel="noopener">GitHub</a>
+    <a href="/about/">关于</a>
+  </nav>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="展开菜单">
+    <span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+  </button>
 </div>
-<div id="banner"></div>
 
 
-	<div class="banner" id='banner' >
+<button class="music-btn" id="musicBtn" type="button" aria-label="播放背景音乐" aria-pressed="false" title="背景音乐">
+  <span class="disc"></span>
+</button>
+<audio id="bgm" preload="auto" autoplay loop src="https://music.163.com/song/media/outer/url?id=468800.mp3"></audio>
+<div class="vignette" aria-hidden="true"></div>
 
-		<div class="full-bg-img" >
+<main class="stage">
+  <header class="hero">
+    <h1>漂流瓶</h1>
+    <p class="tagline">把心事交给大海，捞起陌生人的故事</p>
+  </header>
 
-			
-				<script>
-					var ua = navigator.userAgent;
-					var ipad = ua.match(/(iPad).*OS\s([\d_]+)/),
-						isIphone = !ipad && ua.match(/(iPhone\sOS)\s([\d_]+)/),
-						isAndroid = ua.match(/(Android)\s+([\d.]+)/),
-						isMobile = isIphone || isAndroid;
-
-					function set_video_attr(id){
-
-						var height = document.body.clientHeight
-						var width = document.body.clientWidth
-						var video_item = document.getElementById(id);
-
-						if (height / width < 0.56){
-							video_item.setAttribute('width', '100%');
-							video_item.setAttribute('height', 'auto');
-						} else {
-							video_item.setAttribute('height', '100%');
-							video_item.setAttribute('width', 'auto');
-						}
-					}
-
-					$.getJSON('/app/plp/js/video.json', function(data){
-						if (true){							
-							video_url = "/img/plp.mp4"
-							pre_show_image_url = "/img/plp.png"
-							
-							banner_obj = document.getElementById("banner")
-							banner_obj.style.cssText = "background: url('" + pre_show_image_url + "') no-repeat;"
-
-							vvd_banner_obj = document.getElementById("vvd_banner_img")
-
-							vvd_banner_content = "<img id='banner_img_item' src='" + pre_show_image_url + "' style='height: 100%; position: fixed; z-index: -999'>"
-							vvd_banner_obj.innerHTML = vvd_banner_content
-							set_video_attr('banner_img_item')
-
-							if (!isMobile) {
-								video_html_res = "<video id='video_item' style='position: fixed; z-index: -888;'  muted='muted' src=" + video_url + " autoplay='autoplay' loop='loop'></video>"
-								document.getElementById("banner_video_insert").innerHTML = video_html_res;
-								set_video_attr('video_item')
-							}
-						}
-					});
-
-					if (!isMobile){
-						$(document).ready(function () {
-							window.onresize = function () {
-								set_video_attr('video_item')
-								set_video_attr('banner_img_item')
-								}
-							});
-
-						}
-				</script>
-			
-			</div>
-		</div>
-    </div>
-
-
-
-<div class="buju">
-<div class="dingbu">
-<div class="dingbu-daohang">
-      <div class="link">
-        <a href="/" class="ding-link"  target="_blank">首页</a>
-        <a href="https://music.zzzwb.com/" class="ding-link"  target="_blank">音乐馆</a>
-        <a href="/app/love/" class="ding-link"  target="_blank">表白墙</a>
-        <a href="https://github.com/bin862324915/piaoliuping" target="_blank" class="ding-link">GitHub</a>
-        <a href="/about/" target="_blank" class="ding-link">关于</a>
-      </div>
-    </div>
-</div>
-  <div class="zhuti">
-      <div class="mask" id="masklao">
-         <div class="lao">
-             <div class="getdata1">
-                <div class="getdata">
-    <p id="newname">你捡到了一个来自的漂流瓶</p>
-    <p id="newdata">内容...</p>
-              </div>
-           </div>
-    <div class="diu-anniu" id="diu">丢回海里</div>
-     </div>
+  <div class="actions">
+    <button class="btn btn-primary" id="pickBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l7 7M14.5 3.5a7 7 0 1 0 6 6l-6-6zM9 15c2 2 5 2 7 0M7 12c3 3 7 3 10 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span id="pickBtnText">捞一个</span>
+    </button>
+    <button class="btn btn-ghost" id="throwBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4M10.5 3v4c0 1.5-2.5 2.2-2.5 4.5V19a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-7.5C16 9.2 13.5 8.5 13.5 7V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      扔一个
+    </button>
   </div>
-     <div class="mask" id="mask3">
-      <div class="newlaozi" id="newlz">
-<img src="img/laozi.png" class="laozi">
-     </div>
-   </div>
-    <div class="mask" id="maskreng">
-       <div class="reng" id="ryg">
-  <textarea class="name" id="nameInput" placeholder="请输入你的昵称"></textarea><br>
-  <textarea class="zhengwen" id="zhengwenInput" placeholder="在这里输入你想说的话..."></textarea>
-  <div class="button-container">
-    <div class="throwbtn" id="qx">取消</div>
-    <div class="throwbtn" id="tj">提交</div>
-        </div>
-       </div>
-</div>
-<div class="modal" id="modal">
-  <p id="modalText"></p>
-  <button id="closeModal">知道啦</button>
-</div>
-</div>
-<div class="dibu">
-<nav class="mui-bar mui-bar-tab " id="nav"">   
-          <div class="mui-tab-item ">
-            <span class="mui-tab-label">  
-        <a href="#" id="a1"> 
-                <img src="img/reng.png" class="Throw" style="height:60px;width:60px;margin-top: 4px;">
-        </a>  
-            </span> 
-</div>
-          <div class="mui-tab-item ">
-            <span class="mui-tab-label">
-        <a href="#" id="a2">   
-                <img src="img/lao.png" style="height:60px;width:60px;margin-top: 4px;">
-        </a>  
-            </span>  
-</div>
-    </nav>
-</div>
-  <div class="bg">
-<img class="img" src="img/pz2.png" img>
-</div>
+
+  <p class="hint">海面上漂着许多故事，愿你捞到的那一个，刚好治愈今天的你。</p>
+</main>
+
+<div class="overlay" id="letterOverlay" hidden>
+  <article class="letter" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <span class="tape" aria-hidden="true"></span>
+    <button class="close-btn" id="letterClose" type="button" aria-label="关闭">✕</button>
+    <h2 id="letterTitle">来自 <span id="letterName"></span> 的漂流瓶</h2>
+    <p class="letter-body" id="letterBody"></p>
+    <div class="letter-foot">
+      <span class="seal" aria-hidden="true"><svg viewBox="0 0 60 110"><use href="#bottleShape"/></svg></span>
+      <span class="letter-meta">
+        <span id="letterSign"></span>
+        <time id="letterDate"></time>
+      </span>
+    </div>
+    <div class="letter-actions">
+      <button class="btn btn-soft" id="throwBackBtn" type="button">丢回海里</button>
+      <button class="btn btn-primary" id="pickAgainBtn" type="button">再捞一个</button>
+    </div>
+  </article>
 </div>
 
-<input id="checkbox" type="checkbox">
-    <label class="Switch" for="checkbox">
+
+<div class="overlay" id="formOverlay" hidden>
+  <form class="letter form-card" id="throwForm" role="dialog" aria-modal="true" aria-labelledby="formTitle" novalidate>
+    <span class="tape" aria-hidden="true"></span>
+    <button class="close-btn" id="formClose" type="button" aria-label="关闭">✕</button>
+    <p class="letter-kicker">🍾 写给大海的话</p>
+    <h2 id="formTitle">扔一个漂流瓶</h2>
+
+    <label class="field">
+      <span class="field-label">你的昵称</span>
+      <input id="nameInput" type="text" placeholder="请输入你的昵称" autocomplete="nickname">
+      <span class="counter" id="nameCounter"></span>
     </label>
 
-<script src="js/app.js"></script>
-<script>
-var audio = document.getElementById("background-music");
-var checkbox = document.getElementById("checkbox");
-checkbox.addEventListener("click", function() {
-  if (audio.paused) {
-    audio.play();
-  } else {
-    audio.pause();
-  }
-});
-</script>
-<script type="text/javascript" src="https://js.users.51.la/21776611.js"></script>
+    <label class="field">
+      <span class="field-label">想说的话</span>
+      <textarea id="dataInput" rows="5" placeholder="在这里输入你想说的话..."></textarea>
+      <span class="counter" id="dataCounter"></span>
+    </label>
+
+    <div class="letter-actions">
+      <button class="btn btn-soft" id="formCancel" type="button">取消</button>
+      <button class="btn btn-primary" id="submitBtn" type="submit"><span id="submitBtnText">扔进大海</span></button>
+    </div>
+  </form>
+</div>
+
+<div class="flying-bottle" id="flyingBottle" aria-hidden="true">
+  <svg viewBox="0 0 60 110"><use href="#bottleShape"/></svg>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
 </body>
 </html>
