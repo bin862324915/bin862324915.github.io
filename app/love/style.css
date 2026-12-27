@@ -39,6 +39,18 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 button{font-family:inherit}
+/* 全页文字不可选（像一幅画）；只有点开信纸后的正文可以选中复制，
+   写表白的输入框照常可编辑。卡片正文因为要拖拽，也保持不可选。 */
+body,body *{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none}
+#reader-content,input,textarea{user-select:text!important;-webkit-user-select:text!important;-webkit-touch-callout:default}
+/* 正文的选区不许拖出正文范围（拖到署名/日期上也不会连带选中） */
+#reader-content{user-select:contain!important;-webkit-user-select:contain!important}
+/* 就算选区扫过其他文字，也不显示选中底色 */
+body *:not(#reader-content):not(input):not(textarea)::selection{background:transparent;color:inherit}
+/* 正文选中时恢复蓝色底色（上面的透明规则会从父元素继承下来，要单独盖回来） */
+#reader-content::selection,input::selection,textarea::selection{background:#b23a68;color:#fff}
+#reader-title,.reader-footer{pointer-events:none}
+
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   outline:2px solid var(--rose-light); outline-offset:2px;
 }
